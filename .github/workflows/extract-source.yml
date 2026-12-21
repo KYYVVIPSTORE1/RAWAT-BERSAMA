@@ -14,16 +14,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract source ZIP
+      - name: Extract clean source
         run: |
-          unzip -o rawat-bersama-source-v5-supabase-login.zip -d .
-          rm -f rawat-bersama-source-v5-supabase-login.zip
+          unzip -o RAWAT-BERSAMA-CLEAN-SOURCE.zip -d .
+          rm -f RAWAT-BERSAMA-CLEAN-SOURCE.zip
 
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -f .github/workflows/build-apk.yml
           git add -A
-          git commit -m "Install RAWAT BERSAMA V5 source" || echo "No changes"
+          git commit -m "Install clean RAWAT BERSAMA source" || echo "No changes"
           git push
