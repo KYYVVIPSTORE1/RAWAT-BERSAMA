@@ -1,1 +1,10 @@
-import type { CapacitorConfig } from '@capacitor/cli'; const config: CapacitorConfig = { appId:'id.rawatbersama.app', appName:'RAWAT BERSAMA', webDir:'dist' }; export default config;
+import type { CapacitorConfig } from "@capacitor/cli";
+
+const config: CapacitorConfig = {
+  appId: "id.naffpedia.rawatbersama",
+  appName: "RAWAT BERSAMA",
+  webDir: "dist",
+  bundledWebRuntime: false
+};
+
+export default config;
