@@ -52,6 +52,16 @@ export default function App(){
  };
  const logout=async()=>{if(supabase)await supabase.auth.signOut();setSession(null)};
  if(checking)return <div className="authscreen"><div className="authbox">Menyiapkan dunia kecil kalian… ✨</div></div>;
- if(!session)return <div className="authscreen"><div className="authbox"><div className="authlogo">♡</div><span className="eyebrow">A LITTLE WORLD FOR TWO</span><h1>{mode==='login'?'Selamat datang kembali!':'Buat akun kalian'}</h1><p>Masuk untuk mulai merawat dunia kecil bersama.</p><form onSubmit={submit}><label>Email</label><input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com"/><label>Kata sandi</label><input type="password" autoComplete={mode==='login'?'current-password':'new-password'} required minLength={6} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Minimal 6 karakter"/><button className="authsubmit" disabled={busy}>{busy?'Memproses…':mode==='login'?'Masuk':'Daftar akun'}</button></form>{notice&&<div className="authnotice">{notice}</div>}<div className="authswitch">{mode==='login'?'Belum punya akun?':'Sudah punya akun?'} <button onClick={()=>{setMode(mode==='login'?'signup':'login');setNotice('')}}>{mode==='login'?'Daftar':'Masuk'}</button></div><small className="authsecure">🔒 Login aman menggunakan Supabase Auth</small></div></div>;
+ if(!session)return <div className="authscreen"><div className="authbox"><div className="authlogo">♡</div><div className="authlogo">
+  <img
+    src="/logo.png"
+    alt="RAWAT BERSAMA"
+    style={{
+      width: '130px',
+      height: '130px',
+      objectFit: 'contain'
+    }}
+  />
+</div><span className="eyebrow">A LITTLE WORLD FOR TWO</span><h1>{mode==='login'?'Selamat datang kembali!':'Buat akun kalian'}</h1><p>Masuk untuk mulai merawat dunia kecil bersama.</p><form onSubmit={submit}><label>Email</label><input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com"/><label>Kata sandi</label><input type="password" autoComplete={mode==='login'?'current-password':'new-password'} required minLength={6} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Minimal 6 karakter"/><button className="authsubmit" disabled={busy}>{busy?'Memproses…':mode==='login'?'Masuk':'Daftar akun'}</button></form>{notice&&<div className="authnotice">{notice}</div>}<div className="authswitch">{mode==='login'?'Belum punya akun?':'Sudah punya akun?'} <button onClick={()=>{setMode(mode==='login'?'signup':'login');setNotice('')}}>{mode==='login'?'Daftar':'Masuk'}</button></div><small className="authsecure">🔒 Login aman menggunakan Supabase Auth</small></div></div>;
  return <GameApp onLogout={logout}/>;
 }
