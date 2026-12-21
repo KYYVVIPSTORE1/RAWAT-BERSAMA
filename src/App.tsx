@@ -1,4 +1,5 @@
-import {useEffect, useState} from 'react';\nimport type {FormEvent} from 'react';\nimport {supabase, isSupabaseConfigured} from './lib/supabase';\nimport type {Session} from '@supabase/supabase-js';
+import {useEffect, useState} from 'react';
+import type {FormEvent} from 'react';\nimport {supabase, isSupabaseConfigured} from './lib/supabase';\nimport type {Session} from '@supabase/supabase-js';
 import {Heart, Sparkles, Utensils, Bath, Gamepad2, Moon, Gift, MessageCircle, House, UserRound, Star, Flame, LockKeyhole, CheckCircle2, Send, Plus, Palette} from 'lucide-react';
 const petOptions=[{name:'Beruang',emoji:'🐻',desc:'Si manis yang suka dipeluk'},{name:'Kucing',emoji:'🐱',desc:'Si imut dan penuh rasa ingin tahu'},{name:'Anjing',emoji:'🐶',desc:'Sahabat setia yang ceria'},{name:'Kelinci',emoji:'🐰',desc:'Lembut dan suka wortel'},{name:'Panda',emoji:'🐼',desc:'Si santai pecinta bambu'},{name:'Rubah',emoji:'🦊',desc:'Cerdik dan menggemaskan'},{name:'Hamster',emoji:'🐹',desc:'Kecil, bulat, dan aktif'},{name:'Penguin',emoji:'🐧',desc:'Teman mungil dari kutub'}];\nconst boys=['Aren','Raka','Kio','Ren','Dio','Aksa','Niko','Ryo','Kai','Elio','Juno','Rafi','Zayn','Theo','Ari'];
 const girls=['Aira','Luna','Mika','Nara','Kira','Sora','Miu','Aluna','Runa','Celia','Yuna','Alya','Naya','Keira','Mila'];
@@ -52,7 +53,7 @@ export default function App(){
  };
  const logout=async()=>{if(supabase)await supabase.auth.signOut();setSession(null)};
  if(checking)return <div className="authscreen"><div className="authbox">Menyiapkan dunia kecil kalian… ✨</div></div>;
- if(!session)return <div className="authscreen"><div className="authbox"><div className="authlogo">♡</div><div className="authlogo">
+ if(!session)return <div className="authscreen"><div className="authbox"><div className="authlogo">
   <img
     src="/logo.png"
     alt="RAWAT BERSAMA"
