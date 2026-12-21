@@ -1,0 +1,1 @@
+import type { CapacitorConfig } from '@capacitor/cli'; const config: CapacitorConfig = { appId:'id.rawatbersama.app', appName:'RAWAT BERSAMA', webDir:'dist' }; export default config;
